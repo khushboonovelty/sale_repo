@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brand Wise Sale Slip System</title>
+
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════ UPLOAD SCREEN ═══════════════════════════ -->
+  <div id="uploadScreen" class="upload-screen">
+    <div class="upload-card">
+      <div class="upload-logo">SALE<span>SLIP</span></div>
+      <p class="upload-sub">Brand Wise Thermal Print System</p>
+      <label class="upload-zone" id="uploadZone">
+        <div class="upload-icon">📂</div>
+        <div class="upload-label">Drop Excel file here or click to browse</div>
+        <div class="upload-hint">.xls / .xlsx supported</div>
+        <input type="file" id="fileInput" accept=".xls,.xlsx" hidden />
+      </label>
+      <div id="uploadError" class="upload-error d-none"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ MAIN APP SCREEN ═══════════════════════════ -->
+  <div id="appScreen" class="d-none">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-logo">SALE<span>SLIP</span></div>
+        <div class="topbar-meta" id="topbarMeta"></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-ghost" id="btnReset">↩ New File</button>
+        <button class="btn-print-all" id="btnPrintAll">🖨️ Print All Brands</button>
+      </div>
+    </div>
+
+    <!-- Summary Strip -->
+    <div class="summary-strip" id="summaryStrip"></div>
+
+    <!-- Brand Table -->
+    <div class="table-wrapper">
+      <table class="brand-table" id="brandTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Brand Name</th>
+            <th class="text-center">Total Items</th>
+            <th class="text-right">Total Value</th>
+            <th class="text-center">View Sale</th>
+            <th class="text-center">Print Brand</th>
+          </tr>
+        </thead>
+        <tbody id="brandTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ SLIP MODAL ═══════════════════════════ -->
+  <div class="modal fade" id="slipModal" tabindex="-1" aria-labelledby="slipModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content slip-modal-content">
+
+        <div class="modal-header slip-modal-header" id="slipModalHeader">
+          <div class="d-flex flex-column w-100">
+            <div class="d-flex justify-content-between align-items-start w-100">
+              <div>
+                <div class="slip-meta-label">Sale Slip</div>
+                <div class="slip-brand-name" id="modalBrandName">BRAND</div>
+              </div>
+              <div class="d-flex flex-column align-items-end gap-2">
+                <button type="button" class="btn-close-slip" data-bs-dismiss="modal" aria-label="Close">✕</button>
+                <div class="slip-date-badge" id="modalDate"></div>
+              </div>
+            </div>
+            <div class="slip-totals-bar" id="modalTotalsBar"></div>
+          </div>
+        </div>
+
+        <div class="modal-body p-0">
+          <table class="slip-table w-100" id="modalSlipTable">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Barcode</th>
+                <th class="text-right">MRP</th>
+                <th class="text-center">Qty</th>
+                <th class="text-right">Amount</th>
+                <th class="text-center">Closing</th>
+              </tr>
+            </thead>
+            <tbody id="modalSlipBody"></tbody>
+          </table>
+        </div>
+
+        <div class="modal-footer slip-modal-footer justify-content-between">
+          <span id="modalFooterStore"></span>
+          <button class="btn-print-slip" id="btnPrintSlip">🖨️ Print Slip</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ PRINT CONTAINER ═══════════════════════════ -->
+  <div id="printContainer">
+    
+  </div>
+
+  <!-- JS Dependencies -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
