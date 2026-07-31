@@ -337,8 +337,15 @@ body {
   transition: background 0.15s;
 }
 
-.btn-print-brand:hover {
-  background: #333;
+.btn-print-brand:hover,
+.btn-print-brand:focus {
+  background: #008cff;
+  color: #ffffff;
+}
+
+.btn-print-brand:focus-visible {
+  outline: 2px solid #0056b3;
+  outline-offset: 1px;
 }
 
 /* ─── SLIP MODAL ─── */
